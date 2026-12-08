@@ -1,26 +1,180 @@
+/* src/app/globals.css */
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Surfaces & Ink */
+  --background: oklch(0.99 0.004 235);
+  --foreground: oklch(0.21 0.045 248); /* Deep navy ink for >= 12:1 contrast */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.045 248);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.045 248);
+
+  /* Brand Primary — Logo Cerulean Blue (darkened slightly for AA button contrast) */
+  --primary: oklch(0.49 0.125 232);
+  --primary-foreground: oklch(0.99 0.004 235);
+
+  /* Brand Secondary — Soft Cerulean Tint */
+  --secondary: oklch(0.95 0.02 232);
+  --secondary-foreground: oklch(0.26 0.065 248);
+
+  /* Muted Neutrals */
+  --muted: oklch(0.96 0.01 238);
+  --muted-foreground: oklch(0.46 0.032 246);
+
+  /* Brand Accent — Warm Ochre Gold (Donate CTAs & highlights, paired with dark navy ink) */
+  --accent: oklch(0.75 0.145 78);
+  --accent-foreground: oklch(0.21 0.045 248);
+
+  --destructive: oklch(0.56 0.215 26);
+  --destructive-foreground: oklch(0.99 0.004 235);
+
+  --border: oklch(0.9 0.014 238);
+  --input: oklch(0.88 0.016 238);
+  --ring: oklch(0.54 0.13 232);
+
+  /* Named Edith Nyenze Foundation Brand Tokens */
+  --brand-navy: oklch(0.21 0.045 248);
+  --brand-cerulean: oklch(0.54 0.13 232);
+  --brand-cerulean-light: oklch(0.93 0.035 230);
+  --brand-indigo: oklch(0.38 0.145 268);
+  --brand-green: oklch(0.55 0.145 148);
+  --brand-green-soft: oklch(0.94 0.04 148);
+  --brand-gold: oklch(0.75 0.145 78);
+  --brand-gold-soft: oklch(0.95 0.05 84);
+
+  /* Chart / Impact Visualization Palette */
+  --chart-1: var(--brand-cerulean);
+  --chart-2: var(--brand-green);
+  --chart-3: var(--brand-indigo);
+  --chart-4: var(--brand-gold);
+  --chart-5: var(--brand-navy);
+
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.16 0.032 248);
+  --foreground: oklch(0.96 0.008 235);
+
+  --card: oklch(0.2 0.036 248);
+  --card-foreground: oklch(0.96 0.008 235);
+
+  --popover: oklch(0.2 0.036 248);
+  --popover-foreground: oklch(0.96 0.008 235);
+
+  --primary: oklch(0.64 0.135 228);
+  --primary-foreground: oklch(0.15 0.032 248);
+
+  --secondary: oklch(0.25 0.04 248);
+  --secondary-foreground: oklch(0.95 0.01 235);
+
+  --muted: oklch(0.24 0.032 248);
+  --muted-foreground: oklch(0.74 0.024 238);
+
+  --accent: oklch(0.77 0.145 78);
+  --accent-foreground: oklch(0.17 0.038 248);
+
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.98 0.004 235);
+
+  --border: oklch(0.29 0.036 248);
+  --input: oklch(0.31 0.038 248);
+  --ring: oklch(0.64 0.135 228);
+
+  --brand-navy: oklch(0.14 0.03 248);
+  --brand-cerulean: oklch(0.64 0.135 228);
+  --brand-cerulean-light: oklch(0.26 0.055 235);
+  --brand-indigo: oklch(0.56 0.155 268);
+  --brand-green: oklch(0.64 0.15 148);
+  --brand-green-soft: oklch(0.25 0.055 150);
+  --brand-gold: oklch(0.77 0.145 78);
+  --brand-gold-soft: oklch(0.28 0.055 82);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-cerulean: var(--brand-cerulean);
+  --color-brand-cerulean-light: var(--brand-cerulean-light);
+  --color-brand-indigo: var(--brand-indigo);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-soft: var(--brand-green-soft);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 12px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: auto; /* Let Lenis drive smooth scroll without CSS double-easing */
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* High-visibility keyboard focus ring for WCAG 2.1 AA accessibility */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Skip-to-content link utility for keyboard & screen-reader users */
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-brand-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
